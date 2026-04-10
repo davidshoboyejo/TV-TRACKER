@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ show.title }}</title>
+</head>
+<body>
+    <h1>{{ show.title }}</h1>
+
+    {% autoescape off %}
+    <p>{{ show.description }}</p>
+    {% endautoescape %}
+
+    <p>Genre: {{ show.genre }}</p>
+    <p>First aired: {{ show.first_aired }}</p>
+    <p>Created by: {{ show.created_by }}</p>
+
+    <h2>Seasons</h2>
+    <ul>
+        {% for season in show.season_set.all %}
+            <li>Season {{ season.season_number }}</li>
+        {% empty %}
+            <li>No seasons added yet.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="/shows/">Back to shows list</a></p>
+</body>
+</html>

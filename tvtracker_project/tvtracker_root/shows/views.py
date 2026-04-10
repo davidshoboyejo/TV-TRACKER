@@ -1,6 +1,12 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.views.generic import ListView, DetailView
+from .models import Show
 
-def show_list(request):
-    return HttpResponse("<h1>Shows Page</h1>")
-# Create your views here.
+
+class ShowList(ListView):
+    model = Show
+    template_name = 'shows/show_list.html'
+
+
+class ShowDetail(DetailView):
+    model = Show
+    template_name = 'shows/show_detail.html'

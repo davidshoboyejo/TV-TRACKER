@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TV Shows</title>
+</head>
+<body>
+    <h1>TV Shows</h1>
+
+    <ul>
+        {% for show in show_list %}
+            <li>
+                <a href="{{ show.id }}/">{{ show.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
