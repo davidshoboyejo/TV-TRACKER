@@ -1,18 +1,15 @@
-<!doctype html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>TV Shows</title>
-</head>
-<body>
-    <h1>TV Shows</h1>
+{% extends 'base.html' %}
 
-    <ul>
-        {% for show in show_list %}
-            <li>
-                <a href="{{ show.id }}/">{{ show.title }}</a>
-            </li>
-        {% endfor %}
-    </ul>
-</body>
-</html>
+{% block content %}
+
+<h2>TV Shows</h2>
+
+<ul>
+    {% for show in show_list %}
+        <li>
+            <a href="{{ show.id }}/">{{ show.title }}</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
