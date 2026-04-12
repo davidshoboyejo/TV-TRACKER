@@ -10,6 +10,11 @@
 
 <p>Genre: {{ show.genre }}</p>
 <p>First aired: {{ show.first_aired }}</p>
+<p>Created by: {{ show.created_by }}</p>
+
+{% if show.image %}
+    <p><img src="{{ show.image.url }}" alt="{{ show.title }}" width="200"></p>
+{% endif %}
 
 <h3>Seasons</h3>
 <ul>
@@ -20,6 +25,11 @@
     {% endfor %}
 </ul>
 
-<a href="/shows/">Back</a>
+<p>
+    <a href="/shows/{{ show.id }}/edit/">Edit</a> |
+    <a href="/shows/{{ show.id }}/delete/">Delete</a>
+</p>
+
+<p><a href="/shows/">Back</a></p>
 
 {% endblock %}

@@ -4,11 +4,17 @@
 
 <h2>TV Shows</h2>
 
+<p><a href="/shows/add/">Add New Show</a></p>
+
 <ul>
     {% for show in show_list %}
         <li>
-            <a href="{{ show.id }}/">{{ show.title }}</a>
+              <a href="{{ show.id }}/">{{ show.title }}  </a>
+            | <a href="{{ show.id }}/edit/">Edit </a>
+            | <a href="{{ show.id }}/delete/">Delete </a>
         </li>
+    {% empty %}
+        <li>No shows have been added</li>
     {% endfor %}
 </ul>
 
