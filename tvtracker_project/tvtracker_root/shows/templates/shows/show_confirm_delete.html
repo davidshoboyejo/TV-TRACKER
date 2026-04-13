@@ -2,15 +2,26 @@
 
 {% block content %}
 
-<h2>Delete Show</h2>
+<div class="card border-danger">
+<div class="card-body">
+
+
+
+<h2 class="card-title text-danger mb-3">Delete Show</h2>
 
 <p>Are you sure you want to delete "{{ show.title }}"?</p>
 
 <form method="post">
-    {% csrf_token %}
-    <input type="submit" value="Confirm Delete">
+
+{% csrf_token %}
+
+<button type="submit" class="btn btn-danger">Confirm Delete</button>
+
+<a href="/shows/" class="btn btn-secondary">Cancel</a>
+
 </form>
 
-<p><a href="/shows/">Cancel</a></p>
+</div>
+</div>
 
 {% endblock %}

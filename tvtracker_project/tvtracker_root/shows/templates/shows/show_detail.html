@@ -2,34 +2,53 @@
 
 {% block content %}
 
-<h2>{{ show.title }}</h2>
 
-{% autoescape off %}
-<p>{{ show.description }}</p>
-{% endautoescape %}
 
-<p>Genre: {{ show.genre }}</p>
-<p>First aired: {{ show.first_aired }}</p>
-<p>Created by: {{ show.created_by }}</p>
+
+<div class="card">
+<div class="card-body">
+<h2 class="card-title mb-3">{{ show.title }}</h2>
 
 {% if show.image %}
-    <p><img src="{{ show.image.url }}" alt="{{ show.title }}" width="200"></p>
+    <p>
+    <img src="{{ show.image.url }}" alt="{{ show.title }}" class="img-fluid rounded mb-3" style="max-width: 300px;">
+    </p>
 {% endif %}
 
-<h3>Seasons</h3>
-<ul>
-    {% for season in show.season_set.all %}
-        <li>Season {{ season.season_number }}</li>
-    {% empty %}
-        <li>No seasons yet</li>
-    {% endfor %}
+
+
+{% autoescape off %}
+<div class="mb-3">{{ show.description }}</div>
+{% endautoescape %}
+
+<p><strong>Genre:</strong> {{ show.genre }}</p>
+<p><strong>First aired:</strong> {{ show.first_aired }}</p>
+<p><strong>Created by:</strong> {{ show.created_by }}</p>
+
+
+
+<h3 class="mt-4">Seasons</h3>
+
+<ul class="list-group mb-3">
+
+
+{% for season in show.season_set.all %}
+<li class="list-group-item">Season {{ season.season_number }}</li>
+{% empty %}
+<li class="list-group-item">No seasons yet.</li>
+{% endfor %}
+
+
 </ul>
 
-<p>
-    <a href="/shows/{{ show.id }}/edit/">Edit</a> |
-    <a href="/shows/{{ show.id }}/delete/">Delete</a>
-</p>
+<div class="d-flex gap-2">
+<a href="/shows/{{ show.id }}/edit/" class="btn btn-outline-secondary">Edit</a>
+<a href="/shows/{{ show.id }}/delete/" class="btn btn-outline-danger">Delete</a>
+<a href="/shows/" class="btn btn-primary">Back</a>
+</div>
+</div>
+</div>
 
-<p><a href="/shows/">Back</a></p>
+
 
 {% endblock %}
