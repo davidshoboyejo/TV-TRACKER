@@ -1,20 +1,42 @@
 
-
 {% extends 'base.html' %}
 
+
+
+{% load static %}
 {% block content %}
 
-<div class="p-4 mb-4 bg-light border rounded">
+<div class="card mb-4">
+<img src="{% static 'netty.jpg' %}" class="card-img-top" alt="TV Banner">
+<div class="card-body">
 
 
-    <h2 class="mb-3">Home</h2>
+<h2 class="card-title">Welcome to TV Tracker</h2>
 
-    
-<p class="mb-2">Welcome to the TV Tracker website.</p>
-<p class="mb-0">This website lets users browse TV shows and manage TV show information.</p>
+<p class="card-text">
+    Browse popular TV shows and explore detailed information about each series.
+
+</p>
 
 
 </div>
+</div>
 
+<div class="card">
+<div class="card-body">
+
+<h4>What you can do</h4>
+
+<ul>
+
+<li>View TV show information</li>
+<li>Explore seasons and details</li>
+
+<li>Stay updated with popular series</li>
+
+</ul>
+
+</div>
+</div>
 
 {% endblock %}

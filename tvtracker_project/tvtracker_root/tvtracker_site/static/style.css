@@ -1,0 +1,47 @@
+html, body {
+    height: 100%;
+}
+
+
+body {
+    background-color: #bfcde0 !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.card {
+    background-color: #e2e8f0 !important;
+    border: 2px solid #94a3b8 !important;
+    border-radius: 12px;
+}
+
+.card-body {
+    background-color: #ffffff !important;
+}
+
+.list-group-item {
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+    color: #1e293b !important;
+}
+
+h1, h2 {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.card-img-top {
+    height: 200px !important;
+    object-fit: cover;
+}
+
+.container {
+    flex: 1;}
+
+footer {
+    background-color: #52708d;
+    color: #ffffff;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 14px;
+}
